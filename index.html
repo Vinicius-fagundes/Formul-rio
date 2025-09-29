@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Contato</title>
+    <style>
+        /* Reset de estilos */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Corpo e Layout */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f7f7f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 480px;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .form-container:hover {
+            transform: scale(1.02);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #333;
+        }
+
+        /* Labels e campos do formulário */
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #66afe9;
+            outline: none;
+        }
+
+        /* Botão de envio */
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s, opacity 0.3s;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        button.enabled {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        /* Caixa de agradecimento */
+        .thank-you-message {
+            display: none;
+            background-color: #e9f7e9;
+            color: #2c6e2c;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 16px;
+            animation: fadeIn 1s ease;
+        }
+
+        /* Animação de fade-in para a mensagem de agradecimento */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            .form-container {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            button {
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Formulário de Contato</h2>
+        <form id="contact-form">
+            <label for="name">Nome</label>
+            <input type="text" id="name" name="name" required aria-required="true" placeholder="Seu nome completo">
+            
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required aria-required="true" placeholder="seuemail@dominio.com">
+            
+            <label for="subject">Assunto</label>
+            <select id="subject" name="subject" required>
+                <option value="suporte">Suporte</option>
+                <option value="vendas">Vendas</option>
+                <option value="outras">Outras dúvidas</option>
+            </select>
+            
+            <label for="message">Mensagem</label>
+            <textarea id="message" name="message" rows="4" required aria-required="true" placeholder="Escreva sua mensagem aqui..."></textarea>
+            
+            <label>
+                <input type="checkbox" id="confirm" aria-live="polite"> Concordo com os termos
+            </label>
+            
+            <button type="submit" id="submit-button" disabled>Enviar</button>
+        </form>
+        <div class="thank-you-message" id="thank-you-message">
+            <p>Obrigado pelo seu envio! Entraremos em contato em breve.</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('contact-form');
+        const submitButton = document.getElementById('submit-button');
+        const thankYouMessage = document.getElementById('thank-you-message');
+        const confirmCheckbox = document.getElementById('confirm');
+
+        // Habilita o botão de envio quando o checkbox é marcado
+        confirmCheckbox.addEventListener('change', () => {
+            submitButton.disabled = !confirmCheckbox.checked;
+            submitButton.classList.toggle('enabled', confirmCheckbox.checked);
+        });
+
+        // Intercepta o envio do formulário
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Impede o envio tradicional
+
+            // Exibe a mensagem de agradecimento
+            thankYouMessage.style.display = 'block';
+            
+            // Limpa o formulário
+            form.reset();
+
+            // Desabilita o botão novamente
+            submitButton.disabled = true;
+            submitButton.classList.remove('enabled');
+            
+            // Foca no topo do formulário (caso necessário)
+            document.getElementById('name').focus();
+        });
+    </script>
+</body>
+</html>
